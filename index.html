@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="am">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tesfa Pre-Retirement Training Center</title>
+    <!-- External Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Internal CSS -->
+    <style>
+      :root {
+        --primary-color: #5d4037; /* Dark Brown */
+        --secondary-color: #8d6e63; /* Medium Brown */
+        --accent-color: #a1887f; /* Light Brown */
+        --background-color: #efebe9; /* Very Light Brown/Beige */
+        --text-color: #3e2723; /* Darkest Brown */
+        --white-color: #ffffff;
+        --telegram-color: #0088cc;
+        --font-family: "Noto Sans Ethiopic", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-family);
+        line-height: 1.6;
+        background-color: var(--background-color);
+        color: var(--text-color);
+      }
+
+      .page-wrapper {
+        display: flex;
+      }
+
+      .main-content-area {
+        flex-grow: 1;
+        width: 100%;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      .navbar {
+        background: var(--white-color);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: var(--primary-color);
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .logo-img {
+        height: 40px;
+        margin-right: 10px;
+      }
+
+      .nav-menu ul {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-menu ul li a {
+        color: var(--primary-color);
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        transition: color 0.3s ease;
+        cursor: pointer;
+      }
+
+      .nav-menu ul li a:hover,
+      .nav-menu ul li a.active {
+        color: var(--secondary-color);
+        font-weight: 700;
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background-color 0.3s, transform 0.3s;
+        font-weight: 700;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* Page switching */
+      main {
+        display: none;
+      }
+      main.active {
+        display: block;
+      }
+
+      /* Hero Section */
+      .hero {
+        background-color: var(--background-color);
+        padding: 4rem 0;
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .hero-text {
+        flex: 1;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .hero-text p {
+        font-size: 1.2rem;
+        color: var(--text-color);
+        margin-bottom: 2rem;
+      }
+
+      .hero-text .btn-hero {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+        font-size: 1.1rem;
+        display: inline-block;
+      }
+
+      .btn-hero:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-2px);
+      }
+
+      .hero-image {
+        flex: 1;
+        text-align: center;
+      }
+
+      .hero-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar .nav-menu .btn.btn-hero {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+      }
+
+      .navbar .nav-menu .btn.btn-hero:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-2px);
+      }
+
+      /* Common Section Styles */
+      .services,
+      .testimonials,
+      .faq,
+      .register-page,
+      .about-us-page,
+      .contact-page,
+      .blog-page {
+        padding: 4rem 0;
+      }
+      .about-us {
+        background: var(--white-color);
+      }
+
+      h2 {
+        font-size: 2.2rem;
+        color: var(--primary-color);
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        max-width: 700px;
+        margin: -1.5rem auto 3rem;
+        color: var(--secondary-color);
+        font-size: 1.1rem;
+      }
+
+      /* Services Section */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: var(--white-color);
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .service-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .service-card h3 {
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        background-color: var(--white-color);
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .testimonial-card {
+        background: var(--background-color);
+        padding: 2rem;
+        border-radius: 8px;
+        border-left: 5px solid var(--primary-color);
+      }
+
+      .testimonial-card blockquote p {
+        font-style: italic;
+        margin-bottom: 1rem;
+      }
+      .testimonial-card cite {
+        display: block;
+        text-align: right;
+        font-style: normal;
+      }
+      .testimonial-card .name {
+        display: block;
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+      .testimonial-card .title {
+        font-size: 0.9rem;
+        color: var(--secondary-color);
+      }
+
+      /* FAQ Section */
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background: var(--white-color);
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+      }
+      .faq-question {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        background: none;
+        border: none;
+        font-family: var(--font-family);
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        cursor: pointer;
+        text-align: left;
+      }
+      .faq-question i {
+        transition: transform 0.3s ease;
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+      }
+      .faq-answer p {
+        padding: 0 1.5rem 1.5rem;
+      }
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+      .faq-item.active .faq-answer {
+        max-height: 300px;
+      }
+
+      /* About Us Page */
+      .about-us-page {
+        background-color: var(--white-color);
+      }
+      .about-page-content {
+        max-width: 800px;
+        margin: 0 auto 3rem auto;
+        text-align: left;
+        line-height: 1.8;
+      }
+      .about-page-content h3 {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .about-page-content p {
+        margin-bottom: 1.5rem;
+      }
+      .cta-section {
+        background-color: var(--background-color);
+        padding: 3rem;
+        border-radius: 8px;
+        text-align: center;
+        max-width: 800px;
+        margin: 2rem auto 0;
+      }
+      .cta-section h3 {
+        font-size: 1.6rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+      .cta-section p {
+        margin-bottom: 2rem;
+      }
+      .cta-btn {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+        display: inline-block;
+      }
+      .cta-btn:hover {
+        background-color: var(--secondary-color);
+      }
+
+      /* Contact Page */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        background: var(--white-color);
+        padding: 3rem;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+      }
+
+      .contact-form-container h3,
+      .contact-info-container h3 {
+        color: var(--primary-color);
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .contact-form-container p,
+      .contact-info-container p {
+        margin-bottom: 2rem;
+        color: var(--secondary-color);
+      }
+
+      .contact-form .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-form label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        font-family: var(--font-family);
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 5px rgba(93, 64, 55, 0.2);
+      }
+
+      .contact-form textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .btn-submit {
+        background: var(--primary-color);
+        color: var(--white-color);
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1.1rem;
+      }
+
+      .btn-submit:hover {
+        background: var(--secondary-color);
+      }
+
+      .contact-details-list {
+        list-style: none;
+        margin-top: 2rem;
+      }
+
+      .contact-details-list li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+      }
+
+      .contact-details-list li i {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin-right: 1.5rem;
+        width: 30px;
+        text-align: center;
+      }
+
+      .office-info {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--background-color);
+      }
+
+      .office-info h4 {
+        color: var(--secondary-color);
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Map Container */
+      .map-container {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--background-color);
+      }
+
+      .map-container h4 {
+        color: var(--secondary-color);
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 300px;
+        border-radius: 8px;
+      }
+
+      /* Advertisement Sidebar */
+      #ad-sidebar {
+        width: 300px;
+        flex-shrink: 0;
+        background-color: var(--white-color);
+        padding: 2rem 1rem;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        overflow-y: auto;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .advert-container h2 {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .advert-items {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .ad-item {
+        background-color: var(--background-color);
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .ad-item img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .ad-content h4 {
+        font-size: 1.1rem;
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .ad-content p {
+        font-size: 0.9rem;
+        color: var(--text-color);
+      }
+
+      /* Blog Page */
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+
+      .blog-card {
+        background: var(--white-color);
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .blog-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+
+      .blog-card-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .blog-card-content h3 {
+        font-size: 1.4rem;
+        color: var(--primary-color);
+        margin-bottom: 0.75rem;
+      }
+
+      .blog-card-content .meta {
+        font-size: 0.9rem;
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+      }
+
+      .blog-card-content .meta i {
+        margin-right: 0.5rem;
+      }
+
+      .blog-card-content p {
+        flex-grow: 1;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-read-more {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+        align-self: flex-start;
+      }
+
+      .btn-read-more:hover {
+        background-color: var(--secondary-color);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--primary-color);
+        color: var(--background-color);
+        padding: 4rem 0 2rem;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+      .footer-col h4 {
+        font-size: 1.2rem;
+        color: var(--white-color);
+        margin-bottom: 1rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+      .footer-col h4::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--accent-color);
+      }
+      .footer-col p {
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+      }
+      .footer-logo {
+        height: 50px;
+        margin-bottom: 1rem;
+      }
+      .social-links a {
+        color: var(--white-color);
+        background-color: var(--secondary-color);
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        text-decoration: none;
+        margin-right: 10px;
+        transition: background-color 0.3s, transform 0.3s;
+      }
+      .social-links a:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-3px);
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 0.75rem;
+      }
+      .footer-col ul a {
+        color: var(--accent-color);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-col ul a:hover {
+        color: var(--white-color);
+      }
+      .contact-info li {
+        display: flex;
+        align-items: flex-start;
+        color: var(--accent-color);
+      }
+      .contact-info li i {
+        color: var(--white-color);
+        margin-right: 10px;
+        width: 16px;
+        text-align: center;
+        padding-top: 4px;
+      }
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid var(--secondary-color);
+      }
+      .footer-bottom p {
+        color: var(--accent-color);
+        font-size: 0.9rem;
+      }
+
+      /* Job Seekers & Vacancies Page Common Styles */
+      .seekers-page,
+      .vacancies-page {
+        padding: 2rem 0 4rem;
+      }
+      .seekers-layout {
+        display: flex;
+        gap: 2rem;
+      }
+      .filters-sidebar {
+        flex: 0 0 250px;
+        background: var(--white-color);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        align-self: flex-start;
+      }
+      .filters-sidebar h3 {
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--background-color);
+      }
+      .filter-group-vertical {
+        margin-bottom: 1.5rem;
+      }
+      .filter-group-vertical h4 {
+        color: var(--secondary-color);
+        margin-bottom: 0.75rem;
+      }
+      .radio-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+      }
+      .filter-group-vertical select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-family: var(--font-family);
+        font-size: 1rem;
+        background-color: var(--white-color);
+      }
+      .profiles-main {
+        flex: 1;
+      }
+      .filters {
+        background: var(--white-color);
+        padding: 1.5rem 2rem;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+      }
+      .search-bar {
+        flex-grow: 1;
+        display: flex;
+      }
+      .search-bar input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 5px 0 0 5px;
+        font-family: var(--font-family);
+        font-size: 1rem;
+        border-right: none;
+      }
+      .search-bar button {
+        padding: 0.75rem 1.5rem;
+        border: 1px solid var(--primary-color);
+        background-color: var(--primary-color);
+        color: var(--white-color);
+        cursor: pointer;
+        border-radius: 0 5px 5px 0;
+        font-family: var(--font-family);
+        font-weight: 700;
+        transition: background-color 0.3s;
+      }
+      .search-bar button:hover {
+        background-color: var(--secondary-color);
+      }
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .filter-group select {
+        padding: 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-family: var(--font-family);
+        font-size: 1rem;
+        background-color: var(--white-color);
+      }
+
+      /* Profile Grid */
+      .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .profile-card {
+        background: var(--white-color);
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+        display: none; /* Hide by default, JS will show matches */
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .profile-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+      .profile-card img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 1rem;
+        border: 3px solid var(--background-color);
+      }
+      .profile-card-info {
+        padding: 0.5rem;
+      }
+      .profile-card-info h3 {
+        font-size: 1.25rem;
+        color: var(--primary-color);
+        margin-bottom: 0.25rem;
+      }
+      .profile-card-info p {
+        font-size: 0.9rem;
+        color: var(--secondary-color);
+        margin-bottom: 0.25rem;
+      }
+
+      .btn-view-more {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+        margin-top: auto; /* Pushes button to the bottom */
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .btn-view-more:hover {
+        background-color: var(--secondary-color);
+      }
+
+      /* Vacancy List */
+      .vacancy-list {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .vacancy-card {
+        background: var(--white-color);
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 1.5rem 2rem;
+        transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+        border-left: 5px solid transparent;
+        display: none; /* Hide by default, JS will show matches */
+      }
+      .vacancy-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        border-left-color: var(--primary-color);
+      }
+      .vacancy-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .company-logo {
+        height: 60px;
+        width: 60px;
+        object-fit: contain;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+      .vacancy-title h3 {
+        font-size: 1.4rem;
+        color: var(--primary-color);
+        margin-bottom: 0.25rem;
+      }
+      .vacancy-title h4 {
+        font-size: 1rem;
+        color: var(--secondary-color);
+        font-weight: 400;
+      }
+      .vacancy-title h4 small {
+        font-size: 0.9rem;
+        color: var(--accent-color);
+        margin-left: 0.5rem;
+      }
+      .vacancy-description {
+        color: var(--text-color);
+        margin-bottom: 1rem;
+        line-height: 1.7;
+      }
+      .vacancy-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--secondary-color);
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .btn-apply {
+        background-color: var(--secondary-color);
+        color: var(--white-color);
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+      }
+      .btn-apply:hover {
+        background-color: var(--primary-color);
+      }
+
+      /* Registration Page */
+      .register-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 2rem auto 0;
+      }
+      .register-card {
+        background: var(--white-color);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .register-card h3 {
+        color: var(--primary-color);
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+      .register-card h4 {
+        color: var(--secondary-color);
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+      }
+      .register-card ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      .register-card ul li {
+        position: relative;
+        padding-left: 1.5em;
+        margin-bottom: 0.75em;
+      }
+      .register-card ul li::before {
+        content: "✔";
+        color: var(--primary-color);
+        position: absolute;
+        left: 0;
+      }
+      .btn-telegram {
+        background-color: var(--telegram-color);
+        color: var(--white-color);
+        display: block;
+      }
+      .btn-telegram:hover {
+        background-color: #0077b5;
+      }
+      .btn-telegram i {
+        margin-right: 0.5rem;
+      }
+
+      /* Pagination */
+      .pagination-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 2.5rem;
+      }
+      .page-btn {
+        background-color: var(--white-color);
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+        padding: 0.5rem 1rem;
+      }
+      .page-btn:hover {
+        background-color: var(--background-color);
+      }
+      .page-btn.active {
+        background-color: var(--primary-color);
+        color: var(--white-color);
+      }
+      .page-btn:disabled {
+        background-color: #ccc;
+        border-color: #ccc;
+        cursor: not-allowed;
+      }
+
+      /* Helper Classes */
+      .hidden {
+        display: none !important;
+      }
+      .no-results {
+        text-align: center;
+        padding: 2rem;
+        background-color: var(--white-color);
+        border-radius: 8px;
+        color: var(--secondary-color);
+        font-size: 1.2rem;
+        margin-top: 2rem;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        cursor: pointer;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-content {
+        background-color: #fefefe;
+        margin: 5% auto;
+        padding: 2rem;
+        border: 1px solid #888;
+        width: 90%;
+        max-width: 700px;
+        border-radius: 8px;
+        text-align: left;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        position: relative;
+      }
+
+      .modal-close {
+        color: #aaa;
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+        font-size: 28px;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      .modal-close:hover,
+      .modal-close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .profile-details h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 0.5rem;
+      }
+      .profile-details h4 {
+        color: var(--primary-color);
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .profile-details ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      .profile-details li {
+        margin-bottom: 0.5rem;
+      }
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+      }
+      .skill-tag {
+        background-color: #e0e0e0;
+        color: var(--primary-color);
+        padding: 0.3rem 0.8rem;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .main-content-area {
+          margin-right: 0;
+        }
+        #ad-sidebar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .hero-content,
+        .seekers-layout,
+        .register-grid,
+        .contact-grid {
+          flex-direction: column;
+          grid-template-columns: 1fr;
+        }
+        .testimonial-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-text {
+          margin-bottom: 2rem;
+          text-align: center;
+        }
+        .filters-sidebar {
+          flex: 0 0 auto;
+          width: 100%;
+        }
+        .contact-grid {
+          padding: 2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+        .nav-menu {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: var(--white-color);
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .nav-menu.active {
+          display: block;
+        }
+        .nav-menu ul {
+          flex-direction: column;
+          padding: 1rem 0;
+        }
+        .nav-menu ul li a {
+          display: block;
+          padding: 1rem;
+          text-align: center;
+        }
+        .filters {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+        h2 {
+          font-size: 1.8rem;
+        }
+        .hero-text h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div class="main-content-area">
+        <header class="navbar">
+          <div class="container">
+            <a href="#home" class="logo-link nav-link">
+              <img src="logo.png" alt="Tesfa Center Logo" class="logo-img" />
+              <span class="logo-text">ተስፋ የቅድመ ጡረታ ማሰልጠኛ ማዕከል </span>
+            </a>
+            <nav class="nav-menu">
+              <ul>
+                <li>
+                  <a href="#job-seekers" class="nav-link">የሥራ ፈላጊዎች ፕሮፋይል</a>
+                </li>
+                <li>
+                  <a href="#job-vacancies" class="nav-link">ክፍት የሥራ ቦታ</a>
+                </li>
+                <li><a href="#blog" class="nav-link">ብሎግ</a></li>
+                <li><a href="#about-us" class="nav-link">ስለ እኛ</a></li>
+                <li><a href="#contact" class="nav-link">የመገናኛ መረጃ</a></li>
+                <li>
+                  <a href="#register" class="btn btn-hero nav-link">ለመመዝገብ</a>
+                </li>
+              </ul>
+            </nav>
+            <button class="hamburger" aria-label="Open menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Home Page Content -->
+        <main id="home" class="active">
+          <section class="hero">
+            <div class="container hero-content">
+              <div class="hero-text">
+                <h1>Tesfa Pre-Retirement Training Center</h1>
+                <p>
+                  ጡረታ ማለት የሕይወት ምዕራፍ መቀየር እንጂ ስራ ማቆም አይደለም! እንኳን ወደ ተስፋ ቅድመ ጡረታ
+                  ስልጠና ማዕከል እና የሲንየር ባለሙያዎች የሥራ ማገናኛ ድረ-ገጽ በደህና መጡ!
+                </p>
+                <p>
+                  Retirement means changing a chapter of life, not stopping
+                  work! Welcome to Tesfa Pre-Retirement Training Center and the
+                  Job Connection Platform for Senior Professionals.
+                </p>
+                <a href="#register" class="btn btn-hero nav-link">ለመመዝገብ</a>
+              </div>
+              <div class="hero-image">
+                <img
+                  src="hero-image.png"
+                  alt="Happy senior couple enjoying retirement"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section id="services" class="services">
+            <div class="container">
+              <h2>አገልግሎቶቻችን</h2>
+              <div class="services-grid">
+                <div class="service-card">
+                  <i class="fas fa-chart-line"></i>
+                  <h3>የጡረታ የፋይናንስ እቅድ</h3>
+                  <p>
+                    ቁጠባዎን፣ ኢንቨስትመንቶችዎን እና ወጪዎችዎን ለማስተዳደር እንዲችሉ ግላዊ የፋይናንስ እቅድ
+                    እንዲፈጥሩ እንረዳዎታለን፣ ይህም የተረጋጋና ምቹ ጡረታን ያረጋግጣል።
+                  </p>
+                </div>
+                <div class="service-card">
+                  <i class="fas fa-briefcase"></i>
+                  <h3>የሥራ ሽግግር መመሪያ</h3>
+                  <p>
+                    ጡረታ ከወጡ በኋላ ከችሎታዎ እና ከፍላጎቶችዎ ጋር የሚጣጣሙ የትርፍ ጊዜ ሥራዎችን፣ የፍሪላንስ
+                    ሥራዎችን ወይም አዲስ ንግድ ለመጀመር የባለሙያ ምክር ያግኙ።
+                  </p>
+                </div>
+                <div class="service-card">
+                  <i class="fas fa-heartbeat"></i>
+                  <h3>የጤና እና ደህንነት ስልጠና</h3>
+                  <p>
+                    የአካል እና የአእምሮ ጤንነትዎን ለመጠበቅ የሚያስችሉ ስልቶችን ይማሩ፣ ይህም የአካል ብቃት
+                    እንቅስቃሴዎችን፣ የአመጋገብ ምክሮችን እና የጭንቀት መቆጣጠሪያ ዘዴዎችን ያካትታል።
+                  </p>
+                </div>
+                <div class="service-card">
+                  <i class="fas fa-lightbulb"></i>
+                  <h3>የሥራ ፈጠራ ሥልጠና</h3>
+                  <p>
+                    ጡረተኞችን ታሳቢ በማድረግ በተዘጋጁት የሥራ ፈጠራ አውደ ጥናቶች አማካኝነት ፍላጎቶችዎን ትርፋማ
+                    ወደሆኑ ሥራዎች እንዴት መቀየር እንደሚችሉ ይወቁ።
+                  </p>
+                </div>
+                <div class="service-card">
+                  <i class="fas fa-users"></i>
+                  <h3>ማኅበራዊ እና ማኅበረሰብ ተሳትፎ</h3>
+                  <p>
+                    ከማኅበረሰብዎ ጋር የተገናኙ እና ንቁ ሆነው የሚቆዩ የበጎ ፈቃደኝነት እና ማኅበራዊ
+                    እንቅስቃሴዎች ዕድሎችን ያስሱ።
+                  </p>
+                </div>
+                <div class="service-card">
+                  <i class="fas fa-hands-helping"></i>
+                  <h3>ግላዊ የምክር አገልግሎት</h3>
+                  <p>
+                    ልዩ የጡረታ ግቦችዎን እና ተግዳሮቶችዎን ለመፍታት አንድ ለአንድ ድጋፍ ያግኙ፣ ይህም ከጡረታ
+                    በኋላ አርኪ ሕይወት እንዲፈጥሩ ይረዳዎታል።
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="testimonials">
+            <div class="container">
+              <h2>የሥልጠናው ተሳታፊዎች አስተያየት</h2>
+              <div class="testimonial-grid">
+                <!-- Testimonials will be loaded here -->
+              </div>
+            </div>
+          </section>
+
+          <section class="faq">
+            <div class="container">
+              <h2>ተደጋግሞ የሚጠየቁ ጥያቄዎች</h2>
+              <div class="faq-container">
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>ቅድመ ጠረታ ስልጠና ምንድን ነው?</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      ከጡረታ በፊት የሚሰጠው ስልጠና ዕድሜያቸው ወደ ጡረታ ለተቃረቡና ከ5-10 ዓመት ለሚቀራቸው
+                      ሰራተኞች የገንዘብ፣ የአኗኗር ዘይቤ እና የሙያ አማራጮቻቸውን እንዲያቅዱ ለመርዳት የተነደፈ
+                      ፕሮግራም ሲሆን፣ ወደ ጡረታ የሚያደርጉት ሽግግር በተቀላጠፈና በሚያስደስት መልኩ እንዲሆን
+                      ያግዛል።
+                    </p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>ከጡረታ በፊት በሚሰጠው ስልጠና ላይ መገኘት ምን ጥቅም አለው?</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      ከጡረታ በፊት መዘጋጀት ጭንቀትን ሊቀንስ፣ ገንዘብዎን በጥበብ እንዲያስተዳድሩ ሊረዳዎት፣
+                      አዳዲስ የሥራ ወይም የመዝናኛ ዕድሎችን እንዲያስሱ እና ከጡረታ በኋላ አጠቃላይ የኑሮ
+                      ጥራትዎን እንዲሻሻል የሚያግዝ በመሆኑ በቅድመ ጡረታ ስልጠና ላይ መገኘት ጠቃሚ ነው።
+                    </p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>በስንት ዓመቴ ነው ለጡረታ ማቀድ መጀመር ያለብኝ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      ከሚጠበቀው የጡረታ ዕድሜዎ (በኢትዮጵያ ከ60 ዓመት) በፊት ብዙ ዓመታት ቀደም ብሎ ማቀድ
+                      መጀመር በጣም ጥሩ ነው፡፡ ከ3 እስከ 5 ዓመታት ቀደም ብሎ መዘጋጀት መጀመር ለገንዘብ እና
+                      ለግል ዝግጅቶች የተሻለ ጊዜ እንዲኖርዎት ይረዳዎታል።
+                    </p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>ከጡረታ በኋላ ምን ዓይነት ሥራዎች መሥራት እችላለሁ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      ብዙ አማራጮች አሉ፣ ከፊል ጊዜ ሥራ፣ በነፃ ሙያተኝነት (freelancing)፣ አማካሪነት
+                      (consulting)፣ በፈቃደኝነት አገልግሎት መስጠት (volunteering)፣ አነስተኛ
+                      ንግድ መጀመር፣ ወይም እንደ የማስተማር አገልግሎት (tutoring) ወይም ምናባዊ ረዳትነት
+                      (virtual assistance) ያሉ የመስመር ላይ ሥራዎችን መስራት ይችላሉ።
+                    </p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>ከጡረታ በፊት የሚሰጠው ስልጠና ገንዘቤን እንዳስተዳድር ይረዳኛል?</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                  <div class="faq-answer">
+                    <p>
+                      አዎ! ስልጠናው የጡረታ ፈንድዎ ረዘም ላለ ጊዜ እንዲቆይ ለማድረግ ስለ በጀት ማውጣት፣
+                      መቆጠብ፣ ኢንቨስት ማድረግ እና ገቢዎን ማስተዳደርን በተመለከተ ምክሮችን ያካትታል።
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- About Us Page Content -->
+        <main id="about-us">
+          <section class="about-us-page">
+            <div class="container">
+              <h2>ስለ ድርጅታችን</h2>
+              <div class="about-page-content">
+                <p>
+                  ተስፋ የቅድመ ጡረታ ሥልጠና ማዕከላችን ፣ ወደ ጡረታ የተቃረቡ ሰራተኞች ለወደፊት
+                  ሕይወታቸው/ከጡረታ መውጣት በኃላ ላለው ዘመናቸው ከወዲሁ በብቃት እንዲያዘጋጁ ለማብቃት፣ በጡረታ
+                  ላይ የሚገኙትም ጡረታን በፀጋ ተቀብለው ቀሪ ህይወታቸውን ምርታማ፣ጤናማና፣ስኬታማ በሆነ ሁኔታ
+                  እንዲያሳልፉ ለማስገንዘብ የተነሳሳ ሀገር በቀል የስልጠና ማዕከል ነው፡፡
+                </p>
+                <p>
+                  በሀገራችን ጡረታ የሚወጡ የመንግስትና የግል ድርጅት ሰራተኞች ከስራ ዓለም ወደ ጡረታ ዓለም
+                  የሚያደርጉት ሽግግር ፍጹም ከጭንቀት ከፍርሃት ከድንጋጤ ነፃ በሆነ ሁኔታ እንዲከናወን በገንዘብ
+                  እቅድ፣ በስነልቦና ዝግጅት ፣በሥራ ዕድሎች ፈጠራ ግንዛቤ፣ በጤና እና በግል ልማት እውቀትና
+                  ክህሎቶች ላይ ግንዛቤ ማስጨበጥ ረገድ ተግባራዊ ድጋፍ እንሰጣለን አቅማቸውን እንገነባለን። ግባችን
+                  እያንዳንዱን የሥልጠና ተሳታፊ ጡረታ ከወጣ በኋላ አስተማማኝና ትርጉም ያለው ሕይወት እንዲፈጥር
+                  መደገፍና ማብቃት ነው።
+                </p>
+
+                <h3>ታሪካችን</h3>
+                <p>
+                  የተስፋ ቅድመ ጡረታ ስልጠና ማዕከል እንደ ኢትዮጵያውያን አቆጣጠር በ2016 የተመሰረተ ሲሆን፣
+                  አጫጭር ጊዜ ስልጠናዎችን ለመስጠት ህጋዊ ፈቃድ ያለው ተቋም ነው። ማዕከላችን የተመሰረተው ጡረታ
+                  ላይ በሚገኙና የጡረታ ልምድና ተሞክሮ ባላቸው በአቶ ተስፋዬ ደሳለኝ ጥልቅ እምነትና ከግል ልምዳቸው
+                  በመነሳት ነው።
+                </p>
+                <p>
+                  አቶ ተስፋዬ ከረጅም ዓመታት አገልግሎት በኋላ ጡረታ ሲወጡ ያጋጠሟቸውን ተግዳሮቶች መነሻ በማድረግ፣
+                  መሰል ችግሮች ሌሎች ወገኖቻችን ላይ እንዳይደርሱ ለመከላከልና የተሻለ ምዕራፍ እንዲገቡ ለማስቻል
+                  ይህንን ማዕከል አቋቋሙ። እስካሁን ድረስም ለ200 ለሚጠጉ ሰራተኞች ስልጠና በመስጠት ወደ ጡረታ
+                  ህይወታቸው በተሟላ ዝግጅት እንዲገቡ አግዘናል።
+                </p>
+
+                <h3>ተልዕኮአችን</h3>
+                <p>
+                  ጡረታ ለሚቃረቡና ጡረታ ለወጡ ዜጎች ሁሉን አቀፍ ሥልጠናዎችንና የምክር አገልግሎቶችን በመስጠት፣
+                  ለለውጥ ምዕራፉ በአእምሮአዊ፣ ፋይናንሳዊና ማኅበራዊ ጉዳዮች እንዲዘጋጁ ማስቻል።
+                </p>
+
+                <h3>ራዕያችን</h3>
+                <p>
+                  ራዕያችን: በኢትዮጵያ ውስጥ የቅድመ ጡረታ ዝግጅትና ከጡረታ በኋላ የሥራ ተሳትፎን በማጎልበት ረገድ
+                  ግንባር ቀደም ማዕከል መሆን።
+                </p>
+
+                <h3>የእኛ ባህል</h3>
+                <p>
+                  በሁሉም ስልጠናዎቻችንና አገልግሎቶቻችን፣ ለተሳታፊዎቻችን ብሩህ ተስፋን እና አዎንታዊ አመለካከትን
+                  እናሰንቃለን። ጡረታ የገደብ ሳይሆን የዕድሎች በር መሆኑን እናሳያለን።
+                </p>
+              </div>
+              <div class="cta-section">
+                <h3>ልምድ ያላቸውና ታማኝ ባለሙያዎችን መቅጠር ይፈልጋሉ?</h3>
+                <p>
+                  ተስፋ የቅድመ ጡረታ ሥልጠና በቂ ልምድ ያላቸውንና ለድርጅትዎ የበኩላቸውን አስተዋጽኦ ለማድረግ
+                  የተዘጋጁ ጡረተኞችን ያገናኝዎታል። ክፍት የሥራ ቦታዎችዎን ያስታውቁንና ትክክለኛውን የሰው ኃይል
+                  ዛሬውኑ ያግኙ።
+                </p>
+                <a href="#job-vacancies" class="btn cta-btn nav-link"
+                  >ክፍት የሥራ ቦታዎችዎን ያስታውቁን</a
+                >
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Job Seekers Page Content -->
+        <main id="job-seekers">
+          <section class="seekers-page">
+            <div class="container">
+              <div class="seekers-layout">
+                <aside class="filters-sidebar">
+                  <h3>Filter Results</h3>
+                  <div class="filter-group-vertical">
+                    <h4>የትምህርት ደረጃ</h4>
+                    <div class="radio-group">
+                      <label
+                        ><input
+                          type="radio"
+                          name="education"
+                          value="all"
+                          checked
+                        />
+                        ሁሉም</label
+                      >
+                      <label
+                        ><input type="radio" name="education" value="diploma" />
+                        ዲፕሎማ</label
+                      >
+                      <label
+                        ><input type="radio" name="education" value="degree" />
+                        ዲግሪ</label
+                      >
+                      <label
+                        ><input type="radio" name="education" value="masters" />
+                        ማስተርስ</label
+                      >
+                      <label
+                        ><input type="radio" name="education" value="phd" />
+                        ዶክትሬት</label
+                      >
+                    </div>
+                  </div>
+                  <div class="filter-group-vertical">
+                    <h4>የሥራ ልምድ (በአመት)</h4>
+                    <div class="radio-group">
+                      <label
+                        ><input
+                          type="radio"
+                          name="experience"
+                          value="all"
+                          checked
+                        />
+                        ሁሉም</label
+                      >
+                      <label
+                        ><input type="radio" name="experience" value="0-6" />
+                        0–6</label
+                      >
+                      <label
+                        ><input type="radio" name="experience" value="6-18" />
+                        6–18</label
+                      >
+                      <label
+                        ><input type="radio" name="experience" value="18+" />
+                        18+</label
+                      >
+                    </div>
+                  </div>
+                </aside>
+                <div class="profiles-main">
+                  <div class="profile-grid-container">
+                    <h2>የሥራ ፈላጊዎች ፕሮፋይል</h2>
+                    <div class="profile-grid">
+                      <!-- Job seekers will be loaded here -->
+                    </div>
+                    <div id="no-profiles-message" class="no-results hidden">
+                      ምንም አይነት ፕሮፋይል አልተገኘም።
+                    </div>
+                    <div
+                      class="pagination-controls"
+                      id="seekers-pagination"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Job Vacancies Page Content -->
+        <main id="job-vacancies">
+          <section class="vacancies-page">
+            <div class="container">
+              <h2>ክፍት የሥራ ቦታዎች</h2>
+              <div class="filters">
+                <div class="search-bar">
+                  <input
+                    type="text"
+                    id="vacancy-search-input"
+                    placeholder="በስራ አይነት፣ በድርጅት ስም መፈለግ..."
+                  /><button type="button" id="vacancy-search-btn">ፈልግ</button>
+                </div>
+                <div class="filter-group">
+                  <select id="job-type-filter">
+                    <option value="all">ሁሉም የሥራ ዓይነቶች</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <select id="company-filter">
+                    <option value="all">ሁሉም ድርጅቶች</option>
+                    <!-- Company options will be dynamically inserted here -->
+                  </select>
+                </div>
+              </div>
+              <div class="vacancy-list">
+                <!-- Job vacancies will be loaded here -->
+              </div>
+              <div id="no-vacancies-message" class="no-results hidden">
+                ምንም ክፍት የስራ ቦታ አልተገኘም።
+              </div>
+              <div class="pagination-controls" id="vacancies-pagination"></div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Register Page Content -->
+        <main id="register">
+          <section class="register-page">
+            <div class="container">
+              <h2>ለመመዝገብ</h2>
+              <div class="register-grid">
+                <div class="register-card">
+                  <h3>እንደ ሰልጣኝ ይመዝገቡ</h3>
+                  <a
+                    href="https://t.me/tesfa_des"
+                    class="btn btn-telegram"
+                    target="_blank"
+                  >
+                    <i class="fab fa-telegram-plane"></i> የቴሌግራም አካውንትዎን ተጠቅመው
+                    ይመዝገቡ
+                  </a>
+                  <h4>ጥቅሞች:</h4>
+                  <ul>
+                    <li>ከጡረታ በፊት ለሚሰጡ ስልጠናዎች በቀላሉ ይቀላቀላሉ።</li>
+                    <li>ከስልጠና በኋላ፣ የፕሮፋይልዎ መረጃ በድህረ ገጹ ላይ ይታያል።</li>
+                    <li>ልምድ ያላቸው ባለሙያዎችን ለሚፈልጉ ድርጅቶች የመቀጠር እድልዎ ይጨምራል።</li>
+                  </ul>
+                </div>
+                <div class="register-card">
+                  <h3>እንደ ድርጅት ይመዝገቡ</h3>
+                  <a
+                    href="https://t.me/tesfa_des"
+                    class="btn btn-telegram"
+                    target="_blank"
+                  >
+                    <i class="fab fa-telegram-plane"></i> የቴሌግራም አካውንትዎን ተጠቅመው
+                    ይመዝገቡ
+                  </a>
+                  <h4>ጥቅሞች:</h4>
+                  <ul>
+                    <li>ለከፍተኛ የስራ መደቦች የስራ ማስታወቂያዎችን ይለጥፋሉ።</li>
+                    <li>ልምድ ካላቸው እና የሰለጠኑ ባለሙያዎች ጋር በቀጥታ ይገናኛሉ።</li>
+                    <li>ብቃት ያላቸው እና አስቀድመው የተመረጡ እጩዎችን ማግኘት ይችላሉ።</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Contact Page Content -->
+        <main id="contact">
+          <section class="contact-page">
+            <div class="container">
+              <h2>የመገናኛ መረጃ</h2>
+              <p class="section-subtitle">
+                እርስዎን ለመርዳት እዚህ እንገኛለን! ስለ ቅድመ-ጡረታ ሥልጠና ፕሮግራሞቻችን ማንኛውም አይነት ጥያቄ
+                ካሎት፣ ድጋፍ ከፈለጉ፣ ወይም አስተያየትዎን ለማጋራት ከፈለጉ፣ እባክዎ እኛን ለማግኘት አያመንቱ።
+              </p>
+              <div class="contact-grid">
+                <div class="contact-form-container">
+                  <h3>መልዕክት ይላኩልን</h3>
+                  <form action="#" class="contact-form">
+                    <div class="form-group">
+                      <label for="fullname">ሙሉ ስም</label>
+                      <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="email">ኢሜይል</label>
+                      <input type="email" id="email" name="email" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="message">መልዕክት</label>
+                      <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-submit">
+                      መልዕክት ይላኩ
+                    </button>
+                  </form>
+                </div>
+                <div class="contact-info-container">
+                  <h3>የእውቂያ መረጃ</h3>
+                  <p>
+                    ለአርኪ እና ስኬታማ የጡረታ ዘመን በሚዘጋጁበት ጊዜ ቡድናችን በእያንዳንዱ እርምጃ እርስዎን
+                    ለመርዳት ዝግጁ ነው። ከዚህ በታች ያለውን ቅጽ ይሙሉ ወይም ከኛ ጋር ለመገናኘት የተሰጡትን
+                    የመገኛ ዝርዝሮች ይጠቀሙ።
+                  </p>
+                  <ul class="contact-details-list">
+                    <li>
+                      <i class="fas fa-envelope"></i>
+                      tesfatraining2016@gmail.com
+                    </li>
+                    <li><i class="fas fa-phone"></i> 0911440456</li>
+                    <li>
+                      <i class="fas fa-map-marker-alt"></i> ሜክሲኮ፣ አዲስ አበባ፣ ኢትዮጵያ
+                    </li>
+                  </ul>
+                  <div class="office-info">
+                    <h4>ቢሮአችንን ይጎብኙ</h4>
+                    <p>ከካሬ ህንፃ አጠገብ በሚገኘው ሀይማን ህንፃ ሜክሲኮ፣ አዲስ አበባ ያገኙናል።</p>
+                  </div>
+                  <!-- Google Maps iframe for the office location with a pin -->
+                  <div class="map-container">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.669833894982!2d38.7410068153372!3d8.999553691884423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b85955e8f484d%3A0x6b4457e84122d216!2sMexico%20Square!5e0!3m2!1sen!2set!4v1664875323831!5m2!1sen!2set"
+                      width="100%"
+                      height="300"
+                      style="border: 0"
+                      allowfullscreen=""
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Blog Page Content -->
+        <main id="blog">
+          <section class="blog-page">
+            <div class="container">
+              <h2>የቅርብ ጊዜ ብሎጎች</h2>
+              <p class="section-subtitle">
+                ከተስፋ የቅድመ ጡረታ ማሰልጠኛ ማዕከል ሥልጠና ፕሮግራሞች አዳዲስ ዜናዎችን ፣ እውቀቶችንና ዝማኔዎችን
+                ያግኙ።
+              </p>
+              <div class="blog-grid">
+                <!-- Blogs will be loaded here -->
+              </div>
+              <div class="pagination-controls" id="blogs-pagination"></div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="container">
+            <div class="footer-grid">
+              <div class="footer-col footer-about">
+                <img
+                  src="logo.png"
+                  alt="Tesfa Center Logo"
+                  class="footer-logo"
+                />
+                <p>ከታች ባለው ማህበራዊ ሚዲያ ላይ ይከተሉን።</p>
+                <div class="social-links">
+                  <a href="#" aria-label="Facebook"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a href="#" aria-label="Twitter"
+                    ><i class="fab fa-twitter"></i
+                  ></a>
+                  <a href="#" aria-label="LinkedIn"
+                    ><i class="fab fa-linkedin-in"></i
+                  ></a>
+                </div>
+              </div>
+              <div class="footer-col">
+                <h4>ፈጣን አገናኞች</h4>
+                <ul>
+                  <li>
+                    <a href="#job-seekers" class="nav-link">የሥራ ፈላጊዎች ፕሮፋይል</a>
+                  </li>
+                  <li>
+                    <a href="#job-vacancies" class="nav-link">ክፍት የሥራ ቦታ</a>
+                  </li>
+                  <li><a href="#blog" class="nav-link">ብሎግ</a></li>
+                  <li><a href="#about-us" class="nav-link">ስለ እኛ</a></li>
+                  <li><a href="#contact" class="nav-link">የመገናኛ መረጃ</a></li>
+                  <li><a href="#register" class="nav-link">ለመመዝገብ</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>ይፈልጉ</h4>
+                <ul>
+                  <li><a href="#job-seekers">በትምህርት ደረጃ ይፈልጉ</a></li>
+                  <li><a href="#job-vacancies">በሥራ ዓይነት ይፈልጉ</a></li>
+                  <li><a href="#job-seekers">በልምድ ደረጃ ይፈልጉ</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>የመገናኛ መረጃ</h4>
+                <ul class="contact-info">
+                  <li>
+                    <i class="fas fa-map-marker-alt"></i
+                    ><span>ሜክሲኮ፣ አዲስ አበባ፣ ኢትዮጵያ</span>
+                  </li>
+                  <li><i class="fas fa-phone"></i><span>0911440456</span></li>
+                  <li>
+                    <i class="fas fa-envelope"></i
+                    ><span>tesfatraining2016@gmail.com</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p>©2025 ተስፋ የቅድመ ጡረታ ማሰልጠኛ ማዕከል. ሁሉም መብቶች የተጠበቁ ናቸው።</p>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <!-- /main-content-area -->
+
+      <aside id="ad-sidebar" class="hidden">
+        <div class="advert-container">
+          <h2>ማስታወቂያዎች</h2>
+          <div class="advert-items">
+            <!-- Advertisements will be loaded here dynamically -->
+          </div>
+        </div>
+      </aside>
+    </div>
+    <!-- /page-wrapper -->
+
+    <!-- Modal for viewing Employee Details -->
+    <div id="employee-details-modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div id="employee-details-content" class="profile-details"></div>
+      </div>
+    </div>
+
+    <!-- Internal Javascript -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- Page Navigation ---
+        const navLinks = document.querySelectorAll(".nav-link");
+        const pages = document.querySelectorAll("main");
+        const navMenu = document.querySelector(".nav-menu");
+
+        function showPage(pageId) {
+          pages.forEach((page) => page.classList.remove("active"));
+          const targetPage = document.getElementById(pageId);
+          if (targetPage) targetPage.classList.add("active");
+
+          document.querySelectorAll(".nav-menu a").forEach((link) => {
+            link.classList.remove("active");
+          });
+
+          const activeLink = document.querySelector(
+            `.nav-menu a[href="#${pageId}"]`
+          );
+          if (activeLink) {
+            activeLink.classList.add("active");
+          }
+
+          if (navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+          }
+        }
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const targetHref = link.getAttribute("href");
+            if (!targetHref.startsWith("#")) return;
+
+            e.preventDefault();
+            let pageId = targetHref.substring(1);
+
+            const homeSections = ["services", "testimonials", "faq"];
+            if (homeSections.includes(pageId)) {
+              showPage("home");
+              setTimeout(() => {
+                document
+                  .getElementById(pageId)
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }, 100);
+            } else {
+              showPage(pageId);
+              window.scrollTo(0, 0);
+            }
+          });
+        });
+
+        // --- Mobile Navigation ---
+        const hamburger = document.querySelector(".hamburger");
+        if (hamburger)
+          hamburger.addEventListener("click", () =>
+            navMenu.classList.toggle("active")
+          );
+
+        // --- FAQ Accordion ---
+        document
+          .querySelectorAll(".faq-item .faq-question")
+          .forEach((question) => {
+            question.addEventListener("click", () => {
+              const item = question.parentElement;
+              const currentlyActive =
+                document.querySelector(".faq-item.active");
+              if (currentlyActive && currentlyActive !== item) {
+                currentlyActive.classList.remove("active");
+              }
+              item.classList.toggle("active");
+            });
+          });
+
+        // --- Filter Listeners ---
+        const educationFilters = document.querySelectorAll(
+          'input[name="education"]'
+        );
+        const experienceFilters = document.querySelectorAll(
+          'input[name="experience"]'
+        );
+        const vacancySearchInput = document.getElementById(
+          "vacancy-search-input"
+        );
+        const jobTypeFilter = document.getElementById("job-type-filter");
+        const companyFilter = document.getElementById("company-filter");
+
+        educationFilters.forEach((filter) =>
+          filter.addEventListener("change", () =>
+            window.renderPaginatedContent("seekers", 1)
+          )
+        );
+        experienceFilters.forEach((filter) =>
+          filter.addEventListener("change", () =>
+            window.renderPaginatedContent("seekers", 1)
+          )
+        );
+
+        if (vacancySearchInput)
+          vacancySearchInput.addEventListener("input", () =>
+            window.renderPaginatedContent("vacancies", 1)
+          );
+        if (jobTypeFilter)
+          jobTypeFilter.addEventListener("change", () =>
+            window.renderPaginatedContent("vacancies", 1)
+          );
+        if (companyFilter)
+          companyFilter.addEventListener("change", () =>
+            window.renderPaginatedContent("vacancies", 1)
+          );
+
+        // --- Modal Logic ---
+        const modal = document.getElementById("employee-details-modal");
+        const modalContent = document.getElementById(
+          "employee-details-content"
+        );
+        const closeModalBtn = modal.querySelector(".modal-close");
+
+        closeModalBtn.addEventListener("click", () => {
+          modal.style.display = "none";
+        });
+
+        window.addEventListener("click", (event) => {
+          if (event.target == modal) {
+            modal.style.display = "none";
+          }
+        });
+
+        document.addEventListener("click", (e) => {
+          if (e.target.classList.contains("btn-view-more")) {
+            const seekerId = e.target.dataset.id;
+            const seeker = window.seekersData.find((s) => s.id === seekerId);
+            if (seeker) {
+              let detailsHtml = `<h3>${seeker.name}</h3>`;
+              detailsHtml += `<p><strong>Employee ID:</strong> ${
+                seeker.employeeId || "N/A"
+              }</p>`;
+              detailsHtml += `<h4>Personal Information</h4><p><strong>Email:</strong> ${seeker.email}</p><p><strong>Phone:</strong> ${seeker.phone}</p><p><strong>Education:</strong> ${seeker.education}</p><p><strong>Experience:</strong> ${seeker.experience} years</p>`;
+              if (seeker.languagesAndLocation) {
+                detailsHtml += `<h4>Languages & Location</h4><p><strong>Language:</strong> ${seeker.languagesAndLocation.language}</p><p><strong>Proficiency:</strong> ${seeker.languagesAndLocation.proficiency}</p><p><strong>City:</strong> ${seeker.languagesAndLocation.city}</p><p><strong>Region:</strong> ${seeker.languagesAndLocation.region}</p><p><strong>Country:</strong> ${seeker.languagesAndLocation.country}</p>`;
+              }
+              if (seeker.workHistory && seeker.workHistory.length > 0) {
+                detailsHtml += `<h4>Work Experience</h4><ul>${seeker.workHistory
+                  .map(
+                    (exp) =>
+                      `<li><strong>${exp.jobTitle}</strong> at ${exp.organization} (${exp.startDate} - ${exp.endDate})<p><em>Responsibilities:</em> ${exp.responsibilities}</p></li>`
+                  )
+                  .join("")}</ul>`;
+              }
+              if (
+                seeker.educationHistory &&
+                seeker.educationHistory.length > 0
+              ) {
+                detailsHtml += `<h4>Education</h4><ul>${seeker.educationHistory
+                  .map(
+                    (edu) =>
+                      `<li><strong>${edu.qualification}</strong> from ${edu.institution} (${edu.year})</li>`
+                  )
+                  .join("")}</ul>`;
+              }
+              if (seeker.skills && seeker.skills.length > 0) {
+                detailsHtml += `<h4>Skills</h4><div class="skills-list">${seeker.skills
+                  .map((skill) => `<span class="skill-tag">${skill}</span>`)
+                  .join("")}</div>`;
+              }
+
+              modalContent.innerHTML = detailsHtml;
+              modal.style.display = "block";
+            }
+          }
+        });
+
+        // Set initial page based on URL hash if present
+        const hash = window.location.hash.substring(1);
+        const initialPage =
+          hash && document.getElementById(hash) ? hash : "home";
+        showPage(initialPage);
+      });
+    </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        onSnapshot,
+        query,
+        orderBy,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyD1EmqfRPUz14JgO0EjxzsNph_AAzEm0WU",
+        authDomain: "tesfa-website.firebaseapp.com",
+        projectId: "tesfa-website",
+        storageBucket: "tesfa-website.appspot.com",
+        messagingSenderId: "315075830974",
+        appId: "1:315075830974:web:e3f8e52bb77b89b46daaef",
+        measurementId: "G-PXNMYMBMHE",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      // --- Global Data Store ---
+      window.seekersData = [];
+      window.vacanciesData = [];
+      window.blogsData = [];
+
+      const paginationState = {
+        seekers: { currentPage: 1, itemsPerPage: 6 },
+        vacancies: { currentPage: 1, itemsPerPage: 5 },
+        blogs: { currentPage: 1, itemsPerPage: 3 },
+      };
+
+      function sanitizeForDataAttr(str) {
+        if (typeof str !== "string") return "";
+        return str
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-");
+      }
+
+      function renderPaginationControls(type, totalPages) {
+        const container = document.getElementById(`${type}-pagination`);
+        if (!container) return;
+
+        const currentPage = paginationState[type].currentPage;
+        let html = `<button class="btn page-btn" onclick="window.renderPaginatedContent('${type}', ${
+          currentPage - 1
+        })" ${currentPage === 1 ? "disabled" : ""}>Previous</button>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+          html += `<button class="btn page-btn ${
+            i === currentPage ? "active" : ""
+          }" onclick="window.renderPaginatedContent('${type}', ${i})">${i}</button>`;
+        }
+
+        html += `<button class="btn page-btn" onclick="window.renderPaginatedContent('${type}', ${
+          currentPage + 1
+        })" ${currentPage === totalPages ? "disabled" : ""}>Next</button>`;
+        container.innerHTML = html;
+      }
+
+      window.renderPaginatedContent = (type, page) => {
+        const state = paginationState[type];
+        if (page < 1) return;
+        state.currentPage = page;
+
+        let allData, grid, renderFunction, noResultsMsg, filteredData;
+
+        if (type === "seekers") {
+          allData = window.seekersData;
+          grid = document.querySelector(".profile-grid");
+          noResultsMsg = document.getElementById("no-profiles-message");
+          const selectedEducation = document.querySelector(
+            'input[name="education"]:checked'
+          ).value;
+          const selectedExperience = document.querySelector(
+            'input[name="experience"]:checked'
+          ).value;
+
+          filteredData = allData.filter((card) => {
+            const educationMatch =
+              selectedEducation === "all" ||
+              card.education.toLowerCase() === selectedEducation;
+            const experience = parseInt(card.experience, 10);
+            const experienceMatch =
+              selectedExperience === "all" ||
+              (selectedExperience === "0-6" && experience <= 6) ||
+              (selectedExperience === "6-18" &&
+                experience > 6 &&
+                experience <= 18) ||
+              (selectedExperience === "18+" && experience > 18);
+            return educationMatch && experienceMatch;
+          });
+          renderFunction = (seeker) => `
+              <div class="profile-card" style="display: flex;">
+                <img src="${seeker.imageUrl}" alt="${seeker.name}" onerror="this.src='https://placehold.co/120x120/8D6E63/FFFFFF?text=Image'"/>
+                <div class="profile-card-info">
+                  <h3>${seeker.name}</h3>
+                  <p><strong>የትምህርት ደረጃ:</strong> ${seeker.education}</p>
+                  <p><strong>የሥራ ልምድ:</strong> ${seeker.experience} ዓመት</p>
+                </div>
+                <button class="btn btn-view-more" data-id="${seeker.id}">View More</button>
+              </div>`;
+        } else if (type === "vacancies") {
+          allData = window.vacanciesData;
+          grid = document.querySelector(".vacancy-list");
+          noResultsMsg = document.getElementById("no-vacancies-message");
+          const searchQuery = document
+            .getElementById("vacancy-search-input")
+            .value.toLowerCase();
+          const selectedJobType =
+            document.getElementById("job-type-filter").value;
+          const selectedCompany =
+            document.getElementById("company-filter").value;
+
+          filteredData = allData.filter((card) => {
+            const searchMatch =
+              card.titles.join(" ").toLowerCase().includes(searchQuery) ||
+              card.organization.toLowerCase().includes(searchQuery);
+            const jobTypeMatch =
+              selectedJobType === "all" ||
+              sanitizeForDataAttr(card.jobType) === selectedJobType;
+            const companyMatch =
+              selectedCompany === "all" ||
+              sanitizeForDataAttr(card.organization) === selectedCompany;
+            return searchMatch && jobTypeMatch && companyMatch;
+          });
+          renderFunction = (job) => `
+              <div class="vacancy-card" style="display: block;">
+                <div class="vacancy-header">
+                  <img src="${
+                    job.logoUrl ||
+                    "https://placehold.co/60x60/EFEBE9/5D4037?text=Logo"
+                  }" alt="${
+            job.organization
+          } Logo" class="company-logo" onerror="this.src='https://placehold.co/60x60/EFEBE9/5D4037?text=Logo'"/>
+                  <div class="vacancy-title">
+                    <h3>${job.titles.join(", ")}</h3>
+                    <h4>${job.organization} <small>${
+            job.organizationType
+          }</small></h4>
+                  </div>
+                </div>
+                <p class="vacancy-description">${job.description}</p>
+                <div class="vacancy-footer">
+                  <span class="location"><i class="fas fa-map-marker-alt"></i> ${job.locations.join(
+                    ", "
+                  )}</span>
+                  <a href="mailto:${
+                    job.contactEmail
+                  }" class="btn btn-apply">Apply Now</a>
+                </div>
+              </div>`;
+        } else if (type === "blogs") {
+          allData = window.blogsData;
+          grid = document.querySelector(".blog-grid");
+          noResultsMsg = null; // No dedicated message div for blogs, we add it dynamically
+          filteredData = allData;
+          renderFunction = (blog) => {
+            const postDate = new Date(blog.date).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            });
+            return `
+                  <div class="blog-card">
+                    <img src="${blog.imageUrl}" alt="${
+              blog.title
+            }" onerror="this.src='https://placehold.co/600x400/8D6E63/FFFFFF?text=Image'"/>
+                    <div class="blog-card-content">
+                      <p class="meta"><i class="fas fa-calendar-alt"></i> ${postDate}</p>
+                      <h3>${blog.title}</h3>
+                      <p>${(blog.content || "").substring(0, 150)}...</p>
+                      <a href="#" class="btn btn-read-more">Read More</a>
+                    </div>
+                  </div>`;
+          };
+        }
+
+        const totalItems = filteredData.length;
+        const totalPages = Math.ceil(totalItems / state.itemsPerPage);
+        if (page > totalPages && totalPages > 0) {
+          state.currentPage = totalPages;
+        }
+
+        const start = (state.currentPage - 1) * state.itemsPerPage;
+        const end = start + state.itemsPerPage;
+        const pageItems = filteredData.slice(start, end);
+
+        grid.innerHTML = "";
+        if (pageItems.length === 0) {
+          if (noResultsMsg) noResultsMsg.classList.remove("hidden");
+          if (type === "blogs")
+            grid.innerHTML = `<p class="no-results">No blog posts found.</p>`;
+        } else {
+          if (noResultsMsg) noResultsMsg.classList.add("hidden");
+          pageItems.forEach((item) => (grid.innerHTML += renderFunction(item)));
+        }
+
+        renderPaginationControls(type, totalPages);
+      };
+
+      // --- Data Fetching ---
+      onSnapshot(collection(db, "job-seekers"), (snapshot) => {
+        window.seekersData = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        renderPaginatedContent("seekers", 1);
+      });
+
+      onSnapshot(collection(db, "job-vacancies"), (snapshot) => {
+        const companies = new Set();
+        window.vacanciesData = snapshot.docs.map((doc) => {
+          const job = { id: doc.id, ...doc.data() };
+          if (job.organization) companies.add(job.organization);
+          return job;
+        });
+        const companyFilter = document.getElementById("company-filter");
+        companyFilter.innerHTML = '<option value="all">ሁሉም ድርጅቶች</option>';
+        companies.forEach((company) => {
+          const option = document.createElement("option");
+          option.value = sanitizeForDataAttr(company);
+          option.textContent = company;
+          companyFilter.appendChild(option);
+        });
+        renderPaginatedContent("vacancies", 1);
+      });
+
+      onSnapshot(
+        query(collection(db, "blogs"), orderBy("date", "desc")),
+        (snapshot) => {
+          window.blogsData = snapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
+          renderPaginatedContent("blogs", 1);
+        }
+      );
+
+      onSnapshot(collection(db, "testimonials"), (snapshot) => {
+        const testimonialsGrid = document.querySelector(".testimonial-grid");
+        if (!testimonialsGrid) return;
+        let content = "";
+        snapshot.forEach((doc) => {
+          const testimonial = doc.data();
+          content += `
+            <div class="testimonial-card">
+              <blockquote><p>"${testimonial.quote}"</p></blockquote>
+              <cite><span class="name">${testimonial.name}</span><span class="title">${testimonial.title}</span></cite>
+            </div>`;
+        });
+        if (snapshot.docs.length === 1) content += content;
+        testimonialsGrid.innerHTML = content || "<p>No testimonials yet.</p>";
+      });
+
+      onSnapshot(collection(db, "advertisements"), (snapshot) => {
+        const advertsContainer = document.querySelector(".advert-items");
+        const adSidebar = document.getElementById("ad-sidebar");
+        if (!advertsContainer || !adSidebar) return;
+
+        if (snapshot.empty) {
+          adSidebar.classList.add("hidden");
+          return;
+        }
+
+        adSidebar.classList.remove("hidden");
+        advertsContainer.innerHTML = "";
+        snapshot.forEach((doc) => {
+          const advert = doc.data();
+          advertsContainer.innerHTML += `
+            <div class="ad-item">
+              <img src="${advert.imageUrl}" alt="${advert.title}" onerror="this.src='https://placehold.co/80x80/A1887F/FFFFFF?text=Ad'"/>
+              <div class="ad-content">
+                <h4>${advert.title}</h4>
+                <p>${advert.content}</p>
+              </div>
+            </div>`;
+        });
+      });
+    </script>
+  </body>
+</html>
